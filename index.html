@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deshi Bella - Weaving The Culture</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #fefefe;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Remove all default link underlines */
+        a {
+            text-decoration: none;
+        }
+
+        a:hover,
+        a:focus,
+        a:active {
+            text-decoration: none;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #FDD835 0%, #F9A825 100%);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        header.scrolled {
+            background: rgba(253, 216, 53, 0.98);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #6D4C41;
+            font-style: italic;
+            animation: fadeInLeft 1s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #6D4C41;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #6D4C41;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            text-decoration: none;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: #6D4C41;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(253, 216, 53, 0.9) 0%, rgba(249, 168, 37, 0.9) 50%, rgba(141, 110, 99, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1600&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            animation: waveAnimation 20s ease-in-out infinite;
+        }
+
+        @keyframes waveAnimation {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-50px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #6D4C41;
+            margin-bottom: 1rem;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #5D4037;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            background: #6D4C41;
+            color: #FDD835;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: #5D4037;
+            text-decoration: none;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            background: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #6D4C41;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #FDD835;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFF59D 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 216, 53, 0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #F9A825;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #8D6E63;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .service-card h3 {
+            color: #6D4C41;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: #5D4037;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: #6D4C41;
+            font-weight: 500;
+        }
+
+        .service-features i {
+            color: #8D6E63;
+            margin-right: 0.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #6D4C41 0%, #8D6E63 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(253, 216, 53, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-box:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #FDD835;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(253, 216, 53, 0.25);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #FDD835;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .feature-box h3 {
+            color: #FDD835;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-box p {
+            color: #FFF9C4;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 5rem 5%;
+            background: #f5f5f5;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            height: 350px;
+            background: linear-gradient(135deg, rgba(253, 216, 53, 0.3) 0%, rgba(249, 168, 37, 0.3) 50%, rgba(141, 110, 99, 0.3) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .gallery-item:nth-child(1) {
+            background-image: linear-gradient(135deg, rgba(253, 216, 53, 0.2) 0%, rgba(141, 110, 99, 0.4) 100%),
+                              url('https://m.media-amazon.com/images/I/71e11f8qc3L._AC_UY1100_.jpg');
+        }
+
+        .gallery-item:nth-child(2) {
+            background-image: linear-gradient(135deg, rgba(253, 216, 53, 0.2) 0%, rgba(141, 110, 99, 0.4) 100%),
+                              url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80');
+        }
+
+        .gallery-item:nth-child(3) {
+            background-image: linear-gradient(135deg, rgba(253, 216, 53, 0.2) 0%, rgba(141, 110, 99, 0.4) 100%),
+                              url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&q=80');
+        }
+
+        .gallery-item:nth-child(4) {
+            background-image: linear-gradient(135deg, rgba(253, 216, 53, 0.2) 0%, rgba(141, 110, 99, 0.4) 100%),
+                              url('https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800&q=80');
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover::before {
+            background: rgba(0,0,0,0.5);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.7));
+            padding: 2rem;
+            transform: translateY(0);
+            transition: all 0.4s ease;
+            opacity: 0;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Mobile: Always show overlay with reduced opacity */
+        @media (max-width: 768px) {
+            .gallery-overlay {
+                opacity: 0.95;
+                background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.6));
+                padding: 1.5rem;
+            }
+
+            .gallery-item {
+                height: 320px;
+            }
+        }
+
+        .gallery-overlay h3 {
+            color: #FDD835;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-overlay p {
+            color: #FFF9C4;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-btn {
+            background: #FDD835;
+            color: #6D4C41;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .gallery-btn:hover {
+            background: #F9A825;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(249, 168, 37, 0.4);
+            text-decoration: none;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 5%;
+            background: #fff;
+        }
+
+        .testimonial-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFF59D 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 5px solid #8D6E63;
+            position: relative;
+            border: 1px solid rgba(253, 216, 53, 0.2);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 5rem;
+            color: #F9A825;
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #F9A825;
+        }
+
+        .stars {
+            color: #F9A825;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card p {
+            color: #5D4037;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-card h4 {
+            color: #6D4C41;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-card span {
+            color: #8D6E63;
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #8D6E63 0%, #6D4C41 100%);
+            color: #FDD835;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .about-image {
+            position: relative;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, rgba(141, 110, 99, 0.8) 0%, rgba(109, 76, 65, 0.8) 100%),
+                        url('https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&q=80') center/cover;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-box h3 {
+            font-size: 2.5rem;
+            color: #FDD835;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: #FFF9C4;
+            font-size: 0.9rem;
+        }
+
+        .experience-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(253, 216, 53, 0.95);
+            padding: 2rem;
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .experience-badge h3 {
+            font-size: 3rem;
+            color: #6D4C41;
+            margin: 0;
+        }
+
+        .experience-badge p {
+            color: #5D4037;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 5rem 5%;
+            background: #fff;
+        }
+
+        .process-timeline {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #FDD835, #8D6E63);
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .process-step:nth-child(even) .step-content {
+            order: 3;
+            text-align: left;
+        }
+
+        .process-step:nth-child(odd) .step-content {
+            order: 1;
+            text-align: right;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FDD835 0%, #F9A825 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #6D4C41;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 2;
+            order: 2;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover .step-number {
+            transform: scale(1.2);
+            box-shadow: 0 10px 30px rgba(253, 216, 53, 0.5);
+        }
+
+        .step-content {
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFF59D 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(253, 216, 53, 0.2);
+        }
+
+        .step-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border-color: #F9A825;
+        }
+
+        .step-content h3 {
+            color: #6D4C41;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .step-content p {
+            color: #5D4037;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 5%;
+            background: #fff;
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFF59D 100%);
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(253, 216, 53, 0.2);
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: #F9A825;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: #8D6E63;
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #FDD835 0%, #F9A825 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(109, 76, 65, 0.1);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6D4C41;
+            box-shadow: 0 0 0 4px rgba(109, 76, 65, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #6D4C41 0%, #5D4037 100%);
+            color: #FDD835;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            color: #FDD835;
+        }
+
+        .footer-section p,
+        .footer-section ul {
+            color: #FFF9C4;
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #FFF9C4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-section ul li a:hover {
+            color: #FDD835;
+            padding-left: 5px;
+            text-decoration: none;
+        }
+
+        .footer-section i {
+            margin-right: 0.5rem;
+            color: #F9A825;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(253, 216, 53, 0.3);
+            color: #FFF9C4;
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #FDD835;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(253, 216, 53, 0.1);
+            border-radius: 50%;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2) rotate(10deg);
+            background: #FDD835;
+            color: #6D4C41;
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+            }
+
+            .service-grid,
+            .features-grid,
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            /* Show gallery overlay on mobile/tablet */
+            .gallery-overlay {
+                opacity: 0.95;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: #FDD835;
+                width: 100%;
+                padding: 2rem;
+                transition: right 0.3s ease;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero {
+                height: 80vh;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .service-grid,
+            .features-grid,
+            .gallery-grid,
+            .testimonial-slider {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .process-timeline::before {
+                left: 40px;
+            }
+
+            .process-step {
+                grid-template-columns: auto 1fr;
+                gap: 1rem;
+            }
+
+            .process-step .step-content {
+                order: 2 !important;
+                text-align: left !important;
+            }
+
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .experience-badge {
+                width: 150px;
+                height: 150px;
+                padding: 1rem;
+            }
+
+            .experience-badge h3 {
+                font-size: 2rem;
+            }
+
+            .gallery-item {
+                height: 280px;
+            }
+
+            .contact-item {
+                padding: 1rem;
+            }
+
+            .contact-item i {
+                font-size: 1.5rem;
+            }
+
+            .social-links {
+                gap: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-section ul li a:hover {
+                padding-left: 0;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem 3%;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo img {
+                width: 30px;
+                height: 30px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-content {
+                padding: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .service-card,
+            .feature-box,
+            .step-content,
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+
+            .service-icon,
+            .feature-icon {
+                font-size: 2.5rem;
+            }
+
+            .stat-box h3 {
+                font-size: 2rem;
+            }
+
+            .gallery-item {
+                height: 250px;
+            }
+
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .process-timeline::before {
+                left: 25px;
+            }
+        }
+
+        /* Smooth scrolling for all browsers */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        body {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        /* Image lazy loading optimization */
+        img {
+            loading: lazy;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <!-- <img src="https://cdn-icons-png.flaticon.com/512/3050/3050155.png" alt="Deshi Bella Logo"> -->
+                <span>Deshi Bella</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Deshi Bella</h1>
+            <p>Weaving The Culture</p>
+            <button class="cta-button">Explore Our Collection</button>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="section-title">Our Exclusive Services</h2>
+        <div class="service-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-cut"></i></div>
+                <h3>Lehenga Choli Blouse</h3>
+                <p>Exquisite traditional designs with modern elegance, crafted to perfection for your special occasions.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Custom Embroidery</li>
+                    <li><i class="fas fa-check"></i> Bridal Collection</li>
+                    <li><i class="fas fa-check"></i> Party Wear Designs</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-tshirt"></i></div>
+                <h3>Kurti & Gown Set</h3>
+                <p>Contemporary and traditional kurtis and stunning gowns that blend comfort with style.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Designer Patterns</li>
+                    <li><i class="fas fa-check"></i> Premium Fabrics</li>
+                    <li><i class="fas fa-check"></i> Custom Fittings</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-store"></i></div>
+                <h3>Saree Boutique</h3>
+                <p>A curated collection of premium sarees from across India, celebrating our rich textile heritage.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Silk & Cotton Sarees</li>
+                    <li><i class="fas fa-check"></i> Designer Blouses</li>
+                    <li><i class="fas fa-check"></i> Traditional Weaves</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title" style="color: #FDD835;">Why Choose Deshi Bella</h2>
+        <div class="features-grid">
+            <div class="feature-box fade-in">
+                <div class="feature-icon"><i class="fas fa-crown"></i></div>
+                <h3>Premium Quality</h3>
+                <p>We source the finest fabrics and materials to ensure every piece meets the highest standards of quality and luxury.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                <h3>Custom Designs</h3>
+                <p>Our expert designers work closely with you to create bespoke outfits that reflect your personal style and preferences.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <div class="feature-icon"><i class="fas fa-hand-sparkles"></i></div>
+                <h3>Handcrafted Excellence</h3>
+                <p>Each garment is meticulously crafted by skilled artisans who bring decades of traditional expertise to every stitch.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h3>Timely Delivery</h3>
+                <p>We value your time and ensure that your custom orders are delivered on schedule without compromising quality.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <div class="feature-icon"><i class="fas fa-rupee-sign"></i></div>
+                <h3>Best Value</h3>
+                <p>Premium quality at competitive prices. We believe luxury should be accessible to everyone.</p>
+            </div>
+            <div class="feature-box fade-in">
+                <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                <h3>Customer Satisfaction</h3>
+                <p>Your happiness is our priority. We offer alterations and adjustments to ensure perfect fit and satisfaction.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Our Collections</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <div class="gallery-overlay">
+                    <h3>Bridal Lehenga</h3>
+                    <p>Stunning bridal collections for your special day</p>
+                    <button class="gallery-btn">View Collection</button>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-overlay">
+                    <h3>Designer Sarees</h3>
+                    <p>Elegant traditional wear with modern touch</p>
+                    <button class="gallery-btn">View Collection</button>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-overlay">
+                    <h3>Party Gowns</h3>
+                    <p>Contemporary evening wear for occasions</p>
+                    <button class="gallery-btn">View Collection</button>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-overlay">
+                    <h3>Kurti Collection</h3>
+                    <p>Casual & formal styles for everyday elegance</p>
+                    <button class="gallery-btn">View Collection</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="testimonial-slider">
+            <div class="testimonial-card fade-in">
+                <div class="stars">★★★★★</div>
+                <p>"Deshi Bella created the most beautiful bridal lehenga for my wedding. The attention to detail and craftsmanship was exceptional. I received so many compliments!"</p>
+                <h4>Priya Sharma</h4>
+                <span>Bride, Delhi</span>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="stars">★★★★★</div>
+                <p>"The custom saree I ordered was absolutely perfect. The team understood exactly what I wanted and delivered beyond my expectations. Highly recommended!"</p>
+                <h4>Anjali Verma</h4>
+                <span>Fashion Enthusiast, Mumbai</span>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="stars">★★★★★</div>
+                <p>"Amazing collection and excellent service! The staff is knowledgeable and helped me find the perfect outfit for my sister's wedding. Will definitely return!"</p>
+                <h4>Riya Kapoor</h4>
+                <span>Regular Customer, Gurugram</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text fade-in">
+                <h2>About Deshi Bella</h2>
+                <p>At Deshi Bella, we believe in weaving culture into every thread. Our designer boutique brings you the finest collection of traditional and contemporary Indian wear, celebrating the rich heritage of Indian textiles.</p>
+                <p>Founded with a passion for preserving traditional craftsmanship while embracing modern design, we have become a trusted name in designer ethnic wear. Our team of skilled artisans and designers work tirelessly to create pieces that tell a story.</p>
+                <p>Located in the heart of Nuh, Aravali Opposite Veer Nikki Mall, we offer a personalized shopping experience where every customer is treated like family. From bridal trousseaus to casual ethnic wear, we cater to all your fashion needs.</p>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <h3 class="counter" data-target="1000">0</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 class="counter" data-target="500">0</h3>
+                        <p>Custom Designs</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 class="counter" data-target="15">0</h3>
+                        <p>Years Experience</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image fade-in">
+                <div class="experience-badge">
+                    <h3>15+</h3>
+                    <p>Years of Excellence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <h2 class="section-title">Our Design Process</h2>
+        <div class="process-timeline">
+            <div class="process-step fade-in">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Consultation</h3>
+                    <p>We discuss your vision, preferences, occasion, and budget to understand exactly what you're looking for.</p>
+                </div>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Design Selection</h3>
+                    <p>Choose from our extensive catalog or work with our designers to create a completely custom piece.</p>
+                </div>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Measurements</h3>
+                    <p>Our experts take precise measurements to ensure a perfect fit that flatters your body type.</p>
+                </div>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Crafting</h3>
+                    <p>Our skilled artisans bring your design to life using premium fabrics and traditional techniques.</p>
+                </div>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Fitting & Delivery</h3>
+                    <p>We conduct a final fitting to ensure perfection before delivering your stunning outfit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item fade-in">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Call Us</h3>
+                        <p>+91 8510053768</p>
+                        <p>+91 9321323621</p>
+                    </div>
+                </div>
+                <div class="contact-item fade-in">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>Visit Us</h3>
+                        <p>Cloth Emporium, Urban Estate 6519</p>
+                        <p>Nuh, Aravali Opposite Veer Nikki Mall</p>
+                        <p>Asahatpur Shankr Town</p>
+                    </div>
+                </div>
+                <div class="contact-item fade-in">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>Email Us</h3>
+                        <p>info@Deshibella.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form fade-in">
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Your Phone">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Deshi Bella</h3>
+                <p>Weaving The Culture with elegance and tradition since 2009.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-phone"></i> +91 8510053768</p>
+                <p><i class="fas fa-phone"></i> +91 9321323621</p>
+                <p><i class="fas fa-map-marker-alt"></i> Nuh, Haryana</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="https://wa.me/918510053768" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Deshi Bella - Weaving The Culture. All Rights Reserved.</p>
+            <p>Designed with <i class="fas fa-heart" style="color: #FDD835;"></i> for Fashion</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        });
+
+        // CTA Button scroll
+        document.querySelector('.cta-button').addEventListener('click', () => {
+            document.querySelector('#services').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Parallax effect on hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if(hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        let counterStarted = false;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(() => animateCounters(), 1);
+                } else {
+                    counter.innerText = target + '+';
+                }
+            });
+        };
+
+        // Start counter when section is visible
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterStarted) {
+                    counterStarted = true;
+                    animateCounters();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const aboutSection = document.querySelector('.about');
+        if (aboutSection) {
+            counterObserver.observe(aboutSection);
+        }
+
+        // Add floating animation to service icons
+        document.querySelectorAll('.service-icon').forEach((icon, index) => {
+            icon.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        // Add stagger effect to process steps
+        document.querySelectorAll('.process-step').forEach((step, index) => {
+            step.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Gallery item interaction
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.animation = 'pulse 0.5s ease';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 500);
+            });
+        });
+
+        // Gallery button click
+        document.querySelectorAll('.gallery-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                alert('Collection coming soon! Contact us for more details.');
+            });
+        });
+
+        // Add scroll reveal animation
+        window.addEventListener('scroll', () => {
+            const reveals = document.querySelectorAll('.fade-in');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease';
+        });
+    </script>
+</body>
+</html>
